@@ -46,6 +46,7 @@ android {
 
 dependencies {
     implementation(libs.firebase.firestore.ktx)
+    implementation(libs.firebase.messaging)
 
     // Core library desugaring for java.time API support on API < 26
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
