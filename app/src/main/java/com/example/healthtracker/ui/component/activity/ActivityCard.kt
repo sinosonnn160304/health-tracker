@@ -3,6 +3,9 @@ package com.example.healthtracker.ui.component.activity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.DirectionsBike
+import androidx.compose.material.icons.automirrored.filled.DirectionsRun
+import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -59,6 +62,13 @@ fun ActivityCard(
                                     "gym" -> Color(0xFFFFEBEE)
                                     "running" -> Color(0xFFE8F5E8)
                                     "yoga" -> Color(0xFFE3F2FD)
+                                    "cycling" -> Color(0xFFE0F2F1)
+                                    "swimming" -> Color(0xFFE1F5FE)
+                                    "walking" -> Color(0xFFF1F8E9)
+                                    "badminton" -> Color(0xFFFFFDE7)
+                                    "football" -> Color(0xFFEDE7F6)
+                                    "basketball" -> Color(0xFFFF9800)
+                                    "dance" -> Color(0xFFE91E63)
                                     else -> Color(0xFFF3E5F5)
                                 }
                             ),
@@ -67,8 +77,15 @@ fun ActivityCard(
                         Icon(
                             imageVector = when (activity.activityType.lowercase()) {
                                 "gym" -> Icons.Default.FitnessCenter
-                                "running" -> Icons.Default.DirectionsRun
+                                "running" -> Icons.AutoMirrored.Filled.DirectionsRun
                                 "yoga" -> Icons.Default.Spa
+                                "cycling" -> Icons.AutoMirrored.Filled.DirectionsBike
+                                "swimming" -> Icons.Default.Pool
+                                "walking" -> Icons.AutoMirrored.Filled.DirectionsWalk
+                                "badminton" -> Icons.Default.SportsTennis
+                                "football" -> Icons.Default.SportsSoccer
+                                "basketball" -> Icons.Default.SportsBasketball
+                                "dance" -> Icons.Default.MusicNote
                                 else -> Icons.Default.SportsScore
                             },
                             contentDescription = activity.activityType,
@@ -76,12 +93,21 @@ fun ActivityCard(
                                 "gym" -> Color(0xFFF44336)
                                 "running" -> Color(0xFF4CAF50)
                                 "yoga" -> Color(0xFF2196F3)
+                                "cycling" -> Color(0xFF009688)
+                                "swimming" -> Color(0xFF03A9F4)
+                                "walking" -> Color(0xFF8BC34A)
+                                "badminton" -> Color(0xFFFFC107)
+                                "football" -> Color(0xFF673AB7)
+                                "basketball" -> Color(0xFFFFF3E0)
+                                "dance" -> Color(0xFFFCE4EC)
                                 else -> Color(0xFF9C27B0)
                             },
                             modifier = Modifier.size(18.dp)
                         )
                     }
+
                     Spacer(modifier = Modifier.width(12.dp))
+
                     Text(
                         text = activity.activityType,
                         style = MaterialTheme.typography.labelMedium,
@@ -145,7 +171,6 @@ fun ActivityCard(
         }
     }
 
-    // Delete confirmation dialog
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
@@ -156,7 +181,9 @@ fun ActivityCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
             },
-            text = { Text("Are you sure you want to delete '${activity.activityName}'?") },
+            text = {
+                Text("Are you sure you want to delete '${activity.activityName}'?")
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
