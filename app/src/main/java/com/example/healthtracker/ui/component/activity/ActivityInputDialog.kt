@@ -35,8 +35,19 @@ fun ActivityInputDialog(
     var expandedType by remember { mutableStateOf(false) }
     var expandedIntensity by remember { mutableStateOf(false) }
 
-    // Activity types - limited to 3
-    val activityTypes = listOf("Gym", "Running", "Yoga")
+    val activityTypes = listOf(
+        "Gym",
+        "Running",
+        "Yoga",
+        "Cycling",
+        "Swimming",
+        "Walking",
+        "Badminton",
+        "Football",
+        "Basketball",
+        "Dance"
+    )
+
     val intensities = listOf("Low", "Medium", "High")
 
     Dialog(
@@ -46,10 +57,7 @@ fun ActivityInputDialog(
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .shadow(
-                    elevation = 8.dp,
-                    shape = MaterialTheme.shapes.large
-                ),
+                .shadow(8.dp, MaterialTheme.shapes.large),
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surface
             )
@@ -59,6 +67,7 @@ fun ActivityInputDialog(
                     .fillMaxSize()
                     .padding(32.dp)
             ) {
+
                 Text(
                     text = if (activity == null) "Add Activity" else "Edit Activity",
                     style = MaterialTheme.typography.headlineMedium,
@@ -73,26 +82,18 @@ fun ActivityInputDialog(
                         .weight(1f),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
+
                     item {
-                        // Activity Name
                         OutlinedTextField(
                             value = activityName,
                             onValueChange = { activityName = it },
                             label = { Text("Activity Name") },
-                            placeholder = { Text("e.g., Morning Workout") },
                             modifier = Modifier.fillMaxWidth(),
-                            singleLine = true,
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = Color(0xFF4CAF50),
-                                unfocusedBorderColor = Color(0xFFE0E0E0),
-                                focusedLabelColor = Color(0xFF4CAF50),
-                                unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            singleLine = true
                         )
                     }
 
                     item {
-                        // Activity Type Dropdown
                         ExposedDropdownMenuBox(
                             expanded = expandedType,
                             onExpandedChange = { expandedType = !expandedType }
@@ -103,18 +104,13 @@ fun ActivityInputDialog(
                                 readOnly = true,
                                 label = { Text("Activity Type") },
                                 trailingIcon = {
-                                    ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedType)
+                                    ExposedDropdownMenuDefaults.TrailingIcon(expandedType)
                                 },
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .menuAnchor(),
-                                colors = OutlinedTextFieldDefaults.colors(
-                                    focusedBorderColor = Color(0xFF4CAF50),
-                                    unfocusedBorderColor = Color(0xFFE0E0E0),
-                                    focusedLabelColor = Color(0xFF4CAF50),
-                                    unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                    .menuAnchor()
                             )
+
                             ExposedDropdownMenu(
                                 expanded = expandedType,
                                 onDismissRequest = { expandedType = false }
@@ -132,6 +128,13 @@ fun ActivityInputDialog(
                                                                 "gym" -> Color(0xFFFFEBEE)
                                                                 "running" -> Color(0xFFE8F5E8)
                                                                 "yoga" -> Color(0xFFE3F2FD)
+                                                                "cycling" -> Color(0xFFE0F2F1)
+                                                                "swimming" -> Color(0xFFE1F5FE)
+                                                                "walking" -> Color(0xFFF1F8E9)
+                                                                "badminton" -> Color(0xFFFFFDE7)
+                                                                "football" -> Color(0xFFEDE7F6)
+                                                                "basketball" -> Color(0xFFFF9800)
+                                                                "dance" -> Color(0xFFE91E63)
                                                                 else -> Color(0xFFF3E5F5)
                                                             }
                                                         ),
@@ -142,6 +145,13 @@ fun ActivityInputDialog(
                                                             "gym" -> Icons.Default.FitnessCenter
                                                             "running" -> Icons.Default.DirectionsRun
                                                             "yoga" -> Icons.Default.Spa
+                                                            "cycling" -> Icons.Default.DirectionsBike
+                                                            "swimming" -> Icons.Default.Pool
+                                                            "walking" -> Icons.Default.DirectionsWalk
+                                                            "badminton" -> Icons.Default.SportsTennis
+                                                            "football" -> Icons.Default.SportsSoccer
+                                                            "basketball" -> Icons.Default.SportsBasketball
+                                                            "dance" -> Icons.Default.MusicNote
                                                             else -> Icons.Default.SportsScore
                                                         },
                                                         contentDescription = null,
@@ -150,12 +160,20 @@ fun ActivityInputDialog(
                                                             "gym" -> Color(0xFFF44336)
                                                             "running" -> Color(0xFF4CAF50)
                                                             "yoga" -> Color(0xFF2196F3)
+                                                            "cycling" -> Color(0xFF009688)
+                                                            "swimming" -> Color(0xFF03A9F4)
+                                                            "walking" -> Color(0xFF8BC34A)
+                                                            "badminton" -> Color(0xFFFFC107)
+                                                            "football" -> Color(0xFF673AB7)
+                                                            "basketball" -> Color(0xFFFFF3E0)
+                                                            "dance" -> Color(0xFFFCE4EC)
                                                             else -> Color(0xFF9C27B0)
                                                         }
                                                     )
                                                 }
+
                                                 Spacer(modifier = Modifier.width(12.dp))
-                                                Text(type, color = Color(0xFF424242))
+                                                Text(type)
                                             }
                                         },
                                         onClick = {
@@ -169,47 +187,30 @@ fun ActivityInputDialog(
                     }
 
                     item {
-                        // Duration
                         OutlinedTextField(
                             value = durationMinutes,
                             onValueChange = {
-                                if (it.isEmpty() || it.all { char -> char.isDigit() }) durationMinutes = it
+                                if (it.isEmpty() || it.all(Char::isDigit)) durationMinutes = it
                             },
                             label = { Text("Duration (minutes)") },
-                            placeholder = { Text("30") },
                             modifier = Modifier.fillMaxWidth(),
-                            singleLine = true,
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = Color(0xFF4CAF50),
-                                unfocusedBorderColor = Color(0xFFE0E0E0),
-                                focusedLabelColor = Color(0xFF4CAF50),
-                                unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            singleLine = true
                         )
                     }
 
                     item {
-                        // Calories Burned
                         OutlinedTextField(
                             value = caloriesBurned,
                             onValueChange = {
-                                if (it.isEmpty() || it.all { char -> char.isDigit() }) caloriesBurned = it
+                                if (it.isEmpty() || it.all(Char::isDigit)) caloriesBurned = it
                             },
                             label = { Text("Calories Burned") },
-                            placeholder = { Text("200") },
                             modifier = Modifier.fillMaxWidth(),
-                            singleLine = true,
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = Color(0xFF4CAF50),
-                                unfocusedBorderColor = Color(0xFFE0E0E0),
-                                focusedLabelColor = Color(0xFF4CAF50),
-                                unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            singleLine = true
                         )
                     }
 
                     item {
-                        // Intensity Dropdown
                         ExposedDropdownMenuBox(
                             expanded = expandedIntensity,
                             onExpandedChange = { expandedIntensity = !expandedIntensity }
@@ -220,33 +221,22 @@ fun ActivityInputDialog(
                                 readOnly = true,
                                 label = { Text("Intensity") },
                                 trailingIcon = {
-                                    ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedIntensity)
+                                    ExposedDropdownMenuDefaults.TrailingIcon(expandedIntensity)
                                 },
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .menuAnchor(),
-                                colors = OutlinedTextFieldDefaults.colors(
-                                    focusedBorderColor = Color(0xFF4CAF50),
-                                    unfocusedBorderColor = Color(0xFFE0E0E0),
-                                    focusedLabelColor = Color(0xFF4CAF50),
-                                    unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                    .menuAnchor()
                             )
+
                             ExposedDropdownMenu(
                                 expanded = expandedIntensity,
                                 onDismissRequest = { expandedIntensity = false }
                             ) {
-                                intensities.forEach { intensity ->
+                                intensities.forEach {
                                     DropdownMenuItem(
-                                        text = {
-                                            Text(
-                                                intensity,
-                                                color = Color(0xFF424242),
-                                                fontWeight = FontWeight.Medium
-                                            )
-                                        },
+                                        text = { Text(it) },
                                         onClick = {
-                                            selectedIntensity = intensity
+                                            selectedIntensity = it
                                             expandedIntensity = false
                                         }
                                     )
@@ -256,29 +246,23 @@ fun ActivityInputDialog(
                     }
                 }
 
-                // Buttons
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 24.dp),
                     horizontalArrangement = Arrangement.End
                 ) {
-                    TextButton(
-                        onClick = onDismiss,
-                        modifier = Modifier.height(48.dp)
-                    ) {
-                        Text(
-                            "Cancel",
-                            color = Color(0xFF757575),
-                            style = MaterialTheme.typography.bodyLarge
-                        )
+                    TextButton(onClick = onDismiss) {
+                        Text("Cancel")
                     }
                     Spacer(modifier = Modifier.width(16.dp))
                     TextButton(
                         onClick = {
-                            if (activityName.isNotBlank() &&
+                            if (
+                                activityName.isNotBlank() &&
                                 durationMinutes.isNotBlank() &&
-                                caloriesBurned.isNotBlank()) {
+                                caloriesBurned.isNotBlank()
+                            ) {
                                 onSave(
                                     ActivityRecord(
                                         id = activity?.id ?: UUID.randomUUID().toString(),
@@ -292,17 +276,11 @@ fun ActivityInputDialog(
                                 )
                             }
                         },
-                        modifier = Modifier.height(48.dp),
                         enabled = activityName.isNotBlank() &&
                                 durationMinutes.isNotBlank() &&
                                 caloriesBurned.isNotBlank()
                     ) {
-                        Text(
-                            "Save",
-                            color = Color(0xFF4CAF50),
-                            fontWeight = FontWeight.Bold,
-                            style = MaterialTheme.typography.bodyLarge
-                        )
+                        Text("Save", fontWeight = FontWeight.Bold)
                     }
                 }
             }
